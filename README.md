@@ -1,17 +1,25 @@
-Synapt
+# Synapt
 
 Synapt is a mini interpreted programming language developed using C++. It is designed to demonstrate the core concepts of how programming languages work, including lexical analysis, parsing, and expression evaluation.
 
-Features
-Variable declaration using let
-Arithmetic operations: +, -, *, /
-Parentheses and operator precedence
-Comparison operators: <, >, ==
-Conditional statements: if and else
-Looping using while
-Console output using print
-Error reporting with line numbers
-Example Program
+---
+
+## Features
+
+- Variable declaration using `let`
+- Arithmetic operations: `+`, `-`, `*`, `/`
+- Parentheses and operator precedence
+- Comparison operators: `<`, `>`, `==`
+- Conditional statements: `if` and `else`
+- Looping using `while`
+- Console output using `print`
+- Error reporting with line numbers
+
+---
+
+## Example Program
+
+```
 let x = 0;
 
 while (x < 3) {
@@ -23,59 +31,88 @@ while (x < 3) {
 
     x = x + 1;
 }
-Output
+```
+
+### Output
+
+```
 0
 100
 2
-Workflow
+```
+
+---
+
+## Workflow
 
 Synapt follows a basic interpreter workflow:
 
-Lexical Analysis: Converts source code into tokens.
-Parsing: Builds expression trees while following operator precedence.
-Evaluation: Evaluates expression trees to produce results.
-Variable Storage: Uses an unordered_map to store and manage variables.
+1. **Lexical Analysis:** Converts source code into tokens.
+2. **Parsing:** Builds expression trees while following operator precedence.
+3. **Evaluation:** Evaluates expression trees to produce results.
+4. **Variable Storage:** Uses an `unordered_map` to store and manage variables.
 
 For example, consider this statement:
 
+```
 let x = 2 + 3 * 4;
-The source code is first split into tokens such as let, x, =, 2, +, 3, *, 4 and ;.
-The expression 2 + 3 * 4 is then turned into a tree. Since * has higher precedence than +, 3 * 4 is grouped first.
-Evaluating the tree gives 14.
-The result is stored under the name x, so later statements can use it.
-Requirements
-C++ compiler (g++)
-C++ compatible development environment
+```
+
+- The source code is first split into tokens such as `let`, `x`, `=`, `2`, `+`, `3`, `*`, `4` and `;`.
+- The expression `2 + 3 * 4` is then turned into a tree. Since `*` has higher precedence than `+`, `3 * 4` is grouped first.
+- Evaluating the tree gives `14`.
+- The result is stored under the name `x`, so later statements can use it.
+
+---
+
+## Requirements
+
+- C++ compiler (g++)
+- C++ compatible development environment
 
 Developed and tested using g++ 16.2.0 on Windows.
 
-Setup
+---
+
+## Setup
 
 Compile the source code:
 
-bash
+```bash
 g++ main.cpp -o mini
+```
 
 Run the executable on Windows:
 
-powershell
+```powershell
 .\mini
+```
 
-Currently, programs are executed by modifying the code inside the main() function.
+Currently, programs are executed by modifying the code inside the `main()` function.
 
-Current Limitations
-No decimal numbers or string support.
-No user-defined functions.
-Negative numbers must be expressed using subtraction (for example, 0 - 5).
-Does not support !=, <=, or >=.
-No else if support.
-Variables currently use global scope.
-Future Improvements
-Support for user-defined functions.
-Execute programs from external source files.
-Add string and decimal number support.
-Add more comparison operators.
-Implement else if statements.
-Purpose
+---
+
+## Current Limitations
+
+- No decimal numbers or string support.
+- No user-defined functions.
+- Negative numbers must be expressed using subtraction (for example, `0 - 5`).
+- Does not support `!=`, `<=`, or `>=`.
+- No `else if` support.
+- Variables currently use global scope.
+
+---
+
+## Future Improvements
+
+- Support for user-defined functions.
+- Execute programs from external source files.
+- Add string and decimal number support.
+- Add more comparison operators.
+- Implement `else if` statements.
+
+---
+
+## Purpose
 
 Synapt is a learning-focused project built to explore the internal working of programming languages and gain practical experience with C++, interpreters, parsing, and evaluation.
