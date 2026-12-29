@@ -79,16 +79,30 @@ Developed and tested using g++ 16.2.0 on Windows.
 Compile the source code:
 
 ```bash
-g++ main.cpp -o mini
+g++ -std=c++17 -Iinclude src/*.cpp -o synapt
 ```
 
-Run the executable on Windows:
+Run an example on Windows:
 
 ```powershell
-.\mini
+.\synapt examples/loop.syn
 ```
 
-Currently, programs are executed by modifying the code inside the `main()` function.
+Run the tests:
+
+```powershell
+g++ -std=c++17 -Iinclude src/lexer.cpp src/parser.cpp src/interpreter.cpp tests/test.cpp -o test
+.\test
+```
+
+---
+
+## Project Structure
+
+- `include/` - header files
+- `src/` - lexer, parser, interpreter and main
+- `examples/` - sample Synapt programs
+- `tests/` - checks for expected output
 
 ---
 
@@ -106,7 +120,6 @@ Currently, programs are executed by modifying the code inside the `main()` funct
 ## Future Improvements
 
 - Support for user-defined functions.
-- Execute programs from external source files.
 - Add string and decimal number support.
 - Add more comparison operators.
 - Implement `else if` statements.
